@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
 import { ServiceWorkerRegistration } from '@/components/pwa/ServiceWorkerRegistration';
-import { InstallPrompt } from '@/components/pwa/InstallPrompt';
+import { SunsetNotice } from '@/components/sunset/SunsetNotice';
 import { THEME_SCRIPT } from '@/lib/theme-script';
 import './globals.css';
 
@@ -38,8 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen bg-zinc-950 font-sans antialiased text-zinc-100">
         <ServiceWorkerRegistration />
-        {children}
-        <InstallPrompt />
+        {/* Sunset (Dec 2026): the app stays up behind a notice; see SunsetNotice */}
+        <div inert>{children}</div>
+        <SunsetNotice />
       </body>
     </html>
   );

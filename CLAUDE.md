@@ -7,6 +7,11 @@
 > wrong, fix this file in the same change. An out-of-date CLAUDE.md is worse than none: future agents will trust it.
 > Keep it accurate and short. Facts belong here; one-off task notes do not.
 
+> **Sunset since 13 Dec 2026.** The app is off: a notice ([src/components/sunset/SunsetNotice.tsx](src/components/sunset/SunsetNotice.tsx))
+> covers the blurred, inert page, the Vercel daily cron is removed from `vercel.json`, and the Supabase `fixture-sync`
+> pg_cron job is meant to be unscheduled. To bring it back: remove the notice and the `inert` wrapper in `layout.tsx`, put the
+> cron back in `vercel.json`, set a working `THESPORTSDB_API_KEY`, re-run `supabase/cron.sql`, then `npm run sync:all`.
+
 ## What this is
 
 **Fixture** (package name `sportsapp`) is a mobile-first PWA at **https://www.fixture.nz** that shows upcoming
