@@ -1,11 +1,5 @@
 {
   "regions": [
     "syd1"
-  ],
-  "crons": [
-    {
-      "path": "/api/cron/sync",
-      "schedule": "0 4 * * *"
-    }
   ]
 }
